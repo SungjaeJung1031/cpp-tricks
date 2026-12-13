@@ -19,3 +19,5 @@ endfunction()
 
 add_example(x_macros tricks/x_macros/x_macros.cpp)
 add_example(smart_pointers tricks/smart_pointers/smart_pointers.cpp)
+add_example(template_metaprogramming tricks/template_metaprogramming/template_metaprogramming.cpp)
+add_example(keywords tricks/keywords/keywords.cpp)

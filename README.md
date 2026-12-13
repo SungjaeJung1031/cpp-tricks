@@ -12,6 +12,8 @@ with GCC and Clang, with and without ASan/UBSan.
 |---|---|
 | [X-Macros (List Macros / Supermacros)](tricks/x_macros) | One list that generates an enum, its count, string conversions, lookup tables, and struct fields |
 | [Smart pointers and their traps](tricks/smart_pointers) | `unique_ptr`/`shared_ptr`/`weak_ptr`, mutual-reference cycles, lambda capture cycles, `shared_from_this`, aliasing constructor |
+| [Template metaprogramming](tricks/template_metaprogramming) | Traits, SFINAE vs `if constexpr` vs concepts, fold expressions, type lists, CRTP |
+| [Keywords that are easy to get wrong](tricks/keywords) | `constexpr`/`consteval`/`constinit`, `inline`, `static`, `mutable`, `explicit`, `noexcept`, `decltype(auto)`, `volatile` |
 
 ## Build
 
