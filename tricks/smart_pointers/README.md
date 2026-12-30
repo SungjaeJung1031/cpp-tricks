@@ -1,7 +1,7 @@
 # Smart pointers: ownership and the traps
 
 Runnable, self-checking examples are in [`smart_pointers.cpp`](smart_pointers.cpp). The two leak
-demos leak on purpose, and an object counter proves it.
+demos create a real cycle, prove it with an object counter, then break it by hand.
 
 ## Which one to use
 

@@ -46,16 +46,21 @@ struct BadNode {
 };
 
 void shared_ptr_cycle_leaks() {
+  std::weak_ptr<BadNode> leaked;
   {
     auto a = std::make_shared<BadNode>();
     auto b = std::make_shared<BadNode>();
     a->other = b;
     b->other = a;  // a <-> b: each keeps the other's use_count at >= 1
     CHECK(a.use_count() == 2);
+    leaked = a;
   }
   // Both locals are gone, but the objects still own each other.
-  CHECK(g_alive == 2);  // LEAKED. ASan/LeakSanitizer would report this.
-  g_alive = 0;          // reset the counter for the next demo (memory stays leaked)
+  CHECK(g_alive == 2);  // LEAKED. LeakSanitizer would report this at exit.
+
+  // Break the cycle by hand so the test itself is clean. Real code needs the fix below.
+  leaked.lock()->other.reset();
+  CHECK(g_alive == 0);
 }
 
 // FIX: break the cycle with weak_ptr on the "back" edge.
@@ -109,13 +114,16 @@ struct Button : std::enable_shared_from_this<Button> {
 };
 
 void lambda_capture_cycle() {
+  std::weak_ptr<Button> leaked;
   {
     auto b = std::make_shared<Button>();
     b->wire_up_leaky();
     b->on_click();
+    leaked = b;
   }
-  CHECK(g_alive == 1);  // LEAKED
-  g_alive = 0;
+  CHECK(g_alive == 1);                 // LEAKED
+  leaked.lock()->on_click = nullptr;  // drop the lambda: the cycle is broken
+  CHECK(g_alive == 0);
 
   {
     auto b = std::make_shared<Button>();
